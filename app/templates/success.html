@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upload Complete</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        margin: 2rem;
+        color: #222;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 1.5rem;
+        max-width: 720px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      }
+      code {
+        background: #f6f6f6;
+        padding: 0.15rem 0.3rem;
+        border-radius: 6px;
+      }
+      .button {
+        display: inline-block;
+        margin-top: 1rem;
+        background: #2563eb;
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.2s ease;
+      }
+      .button:hover {
+        background: #1e3a8a;
+      }
+      .muted {
+        color: #666;
+        margin-top: 0.8rem;
+      }
+      .error-box {
+        background: #fee;
+        border: 1px solid #fcc;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+        color: #c00;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Upload Complete</h1>
+    <div class="card">
+      <p><strong>Raw file:</strong> <code>{{ raw_key }}</code> in bucket <code>{{ raw_bucket }}</code></p>
+      <p><strong>Metadata:</strong> <code>{{ meta_key }}</code> in bucket <code>{{ raw_bucket }}</code></p>
+      <p><strong>Processed file:</strong> <code>{{ processed_key }}</code> in bucket <code>{{ processed_bucket }}</code></p>
+
+      {% if processed_url %}
+        <hr />
+        <p>Your processed file is ready! You can download it securely using the link below:</p>
+        <a class="button" href="{{ processed_url }}" target="_blank" rel="noopener"> Download Processed File</a>
+        <p class="muted">(This signed link will expire in about 10 minutes.)</p>
+      {% elif url_error %}
+        <hr />
+        <div class="error-box">
+          <p><strong> Failed to generate download link</strong></p>
+          <p>Error: <code>{{ url_error }}</code></p>
+          <p class="muted">Check Cloud Run logs for details. The file was successfully uploaded and processed.</p>
+        </div>
+      {% else %}
+        <hr />
+        <p class="muted">You are running in local mode — check your <code>uploads/processed/</code> folder for the file.</p>
+      {% endif %}
+
+      <hr />
+      <a href="/" class="button" style="background:#059669;"> Upload Another File</a>
+    </div>
+  </body>
+</html>

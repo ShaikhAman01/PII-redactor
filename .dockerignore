@@ -1,0 +1,13 @@
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+uploads
+*.sqlite3
+.env
+*.log
+node_modules
+.DS_Store
