@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-py"
+
+  output = "./client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Upload {
+  upload_id String @id
+
+  name  String
+  email String
+  phone String
+
+  filename     String
+  uploaded_utc DateTime
+
+  phone_valid   Boolean
+  raw_key       String  @unique
+  processed_key String  @unique
+
+  created_at DateTime @default(now())
+
+  @@map("uploads")
+}
